@@ -1,21 +1,21 @@
 {
   "schema": 1,
   "release_tag": "cores-latest",
-  "generated_at": "2026-12-22T14:21:12Z",
+  "generated_at": "2026-12-22T15:13:12Z",
   "cores": {
     "agh": {
       "name": "AdGuard Home",
       "asset": "AdGuardHome",
-      "tag": "v1.0.2-spahdns.8",
-      "version": "AdGuard Home, version v1.0.2-spahdns.8",
-      "sha256": "52981955f1330120f2752702b104e7440261e69234950f128c667edd57e9a0e8",
-      "size": 36229280,
+      "tag": "v1.0.2-spahdns.10",
+      "version": "AdGuard Home, version v1.0.2-spahdns.10",
+      "sha256": "495a6752efd8ed20d738ec87a77b4aa9507b50aa71aa52da3adfe31e51d3e401",
+      "size": 36237472,
       "url": "https://github.com/yousalovehanser/smart-pao-home-dns-cores/releases/download/cores-latest/AdGuardHome",
       "source": "yousalovehanser/smart-pao-home-dns-cores custom spahdns build",
       "custom": true,
       "note": "定制版，含 Smart Pao Home DNS 控制台（含 PaoPao-Pref 缓存预热）；周更不会覆盖此资产",
       "release_url": "https://github.com/yousalovehanser/smart-pao-home-dns-cores/blob/main/CHANGELOG.md",
-      "published_at": "2026-12-22T14:21:12Z",
+      "published_at": "2026-12-22T15:13:12Z",
       "changelog": [
         "新增 PaoPao-Pref 风格缓存预热功能：支持内置预缓存域名、上传 txt 域名列表、下载官方前 100 万热门域名列表",
         "支持设置 DNS 服务器/端口、并发数、查询间隔、超时、测试比例、起始行与逐域名日志，后台运行并显示进度、成功率、ETA 和日志",
