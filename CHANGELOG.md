@@ -1,22 +1,22 @@
 # Smart Pao Home DNS 核心中文更新日志
 
-> 仓库清单更新时间：`2026-12-22T15:13:12Z`  
+> 仓库清单更新时间：`2026-12-22T15:13:57Z`  
 > Release 标签：`cores-latest`  
 > 二进制仓库：https://github.com/yousalovehanser/smart-pao-home-dns-cores
 
 ## AdGuard Home（v1.0.2-spahdns.10）
 
 - 来源：`yousalovehanser/smart-pao-home-dns-cores custom spahdns build`
-- 上游发布时间：`2026-12-22T15:13:12Z`
+- 上游发布时间：`2026-12-22T15:13:57Z`
 - 发布页面：https://github.com/yousalovehanser/smart-pao-home-dns-cores/blob/main/CHANGELOG.md
-- 说明：定制版，含 Smart Pao Home DNS 控制台（含 PaoPao-Pref 缓存预热）；周更不会覆盖此资产
+- 说明：定制版，含 Smart Pao Home DNS 控制台（含 PaoPao-Pref 缓存预热与 Redis 缓存状态）；周更不会覆盖此资产
 
 **中文更新日志：**
 
-- 新增 PaoPao-Pref 风格缓存预热功能：支持内置预缓存域名、上传 txt 域名列表、下载官方前 100 万热门域名列表
-- 支持设置 DNS 服务器/端口、并发数、查询间隔、超时、测试比例、起始行与逐域名日志，后台运行并显示进度、成功率、ETA 和日志
-- 默认直连 127.0.0.1:1053（PaoPaoDNS MosDNS）预热 Redis 缓存，避免大量查询写入 AdGuard Home 查询日志；支持手动停止任务
-- 首次启动自动初始化 43 个内置预缓存域名；运行记录、域名列表和预热配置持久化到 /data/spahdns/pref/
+- 新增「Redis 缓存状态」区域：显示 /data/redis_dns_v2.rdb 文件路径、大小、修改时间与 Redis 运行状态
+- 显示 Redis 版本、内存占用、最近保存时间，以及 db0 / db1 / 总键数量
+- 记录每次缓存预热任务前后的 Redis 键数量变化，便于判断本次预热带来的缓存增量
+- 修正 RDB 路径解析，正确读取 82MB 的 redis_dns_v2.rdb 缓存文件信息
 
 ## MosDNS（v5.3.4）
 
