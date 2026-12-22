@@ -1,13 +1,13 @@
 # Smart Pao Home DNS 核心中文更新日志
 
-> 仓库清单更新时间：`2026-12-22T14:21:12Z`  
+> 仓库清单更新时间：`2026-12-22T15:13:12Z`  
 > Release 标签：`cores-latest`  
 > 二进制仓库：https://github.com/yousalovehanser/smart-pao-home-dns-cores
 
-## AdGuard Home（v1.0.2-spahdns.8）
+## AdGuard Home（v1.0.2-spahdns.10）
 
 - 来源：`yousalovehanser/smart-pao-home-dns-cores custom spahdns build`
-- 上游发布时间：`2026-12-22T14:21:12Z`
+- 上游发布时间：`2026-12-22T15:13:12Z`
 - 发布页面：https://github.com/yousalovehanser/smart-pao-home-dns-cores/blob/main/CHANGELOG.md
 - 说明：定制版，含 Smart Pao Home DNS 控制台（含 PaoPao-Pref 缓存预热）；周更不会覆盖此资产
 
