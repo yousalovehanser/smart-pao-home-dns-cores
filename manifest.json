@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "release_tag": "cores-latest",
+  "generated_at": "2026-12-22T09:50:27Z",
+  "cores": {
+    "agh": {
+      "name": "AdGuard Home",
+      "asset": "AdGuardHome",
+      "tag": "v1.0.2-spahdns.6",
+      "version": "AdGuard Home, version v1.0.2-spahdns.6",
+      "sha256": "5d84119e1ffea9e60ab1f7cfc53c93c97264144e1a9b94df3bf389633c17d696",
+      "size": 36085920,
+      "url": "https://github.com/yousalovehanser/smart-pao-home-dns-cores/releases/download/cores-latest/AdGuardHome",
+      "source": "yousalovehanser/smart-pao-home-dns-cores custom spahdns build",
+      "custom": true,
+      "note": "定制版，含 Smart Pao Home DNS 控制台；周更不会覆盖此资产"
+    },
+    "mosdns": {
+      "name": "MosDNS",
+      "asset": "mosdns",
+      "tag": "v5.3.4",
+      "version": "v5.3.4-0-gb732318",
+      "sha256": "5357fbb83c89f0a7acad275b72c33aa70d4c720cb5590525660132b10cee8af9",
+      "size": 19189944,
+      "url": "https://github.com/yousalovehanser/smart-pao-home-dns-cores/releases/download/cores-latest/mosdns",
+      "source": "IrineSistiana/mosdns",
+      "custom": false
+    },
+    "smartdns": {
+      "name": "SmartDNS",
+      "asset": "smartdns",
+      "tag": "Release48.5",
+      "version": "smartdns 1.2026.11.20-0147 (Release48.5)",
+      "sha256": "a12dc36b7e1f32cfc46e003ab559ee4957a5a4b01b735ce552ad297690eeb2b9",
+      "size": 6035448,
+      "url": "https://github.com/yousalovehanser/smart-pao-home-dns-cores/releases/download/cores-latest/smartdns",
+      "source": "pymumu/smartdns",
+      "custom": false
+    }
+  }
+}

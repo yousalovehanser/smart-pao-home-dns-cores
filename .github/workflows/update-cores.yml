@@ -1,0 +1,61 @@
+name: Weekly update DNS cores
+
+on:
+  schedule:
+    # Every Monday 03:17 UTC = 11:17 Asia/Shanghai
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-dns-cores
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Update SmartDNS and MosDNS binaries
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/update-cores.sh
+
+      - name: Ensure cores-latest release exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view cores-latest >/dev/null 2>&1; then
+            gh release create cores-latest \
+              --target main \
+              --title "Smart Pao Home DNS Core Binaries" \
+              --notes "Latest x86_64 core binaries for Smart Pao Home DNS. AdGuardHome is the custom spahdns build; MosDNS and SmartDNS are updated weekly from upstream releases."
+          fi
+
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload cores-latest \
+            .release-assets/smartdns \
+            .release-assets/mosdns \
+            .release-assets/manifest.json \
+            --clobber
+
+      - name: Commit updated manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          if git diff --cached --quiet; then
+            echo "manifest unchanged"
+          else
+            git commit -m "chore: weekly update core manifest"
+            git push
+          fi
