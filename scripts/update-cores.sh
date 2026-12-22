@@ -94,7 +94,7 @@ jq \
     .schema = 1
     | .release_tag = "cores-latest"
     | .generated_at = $now
-    | .cores.smartdns = {
+    | .cores.smartdns = ((.cores.smartdns // {}) + {
         "name": "SmartDNS",
         "asset": "smartdns",
         "tag": $sd_tag,
@@ -107,8 +107,8 @@ jq \
         "published_at": $sd_pub,
         "custom": false,
         "changelog": $sd_changelog[0]
-      }
-    | .cores.mosdns = {
+      })
+    | .cores.mosdns = ((.cores.mosdns // {}) + {
         "name": "MosDNS",
         "asset": "mosdns",
         "tag": $mos_tag,
@@ -121,7 +121,7 @@ jq \
         "published_at": $mos_pub,
         "custom": false,
         "changelog": $mos_changelog[0]
-      }
+      })
     ' "$ROOT_DIR/manifest.json" > "$TMP_DIR/manifest.json"
 mv "$TMP_DIR/manifest.json" "$ROOT_DIR/manifest.json"
 cp "$ROOT_DIR/manifest.json" "$ASSET_DIR/manifest.json"
