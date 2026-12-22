@@ -61,6 +61,7 @@ Smart Pao Home DNS 一体化容器的 x86_64 核心二进制仓库。
 - 来源：`IrineSistiana/mosdns`
 - 上游发布时间：`2026-01-11T11:42:56Z`
 - 发布页面：https://github.com/IrineSistiana/mosdns/releases/tag/v5.3.4
+- 说明：上游官方版；容器当前内置为 PaoPaoDNS 配套的 kkkgo/mosdns:240822.1。更新前请确认与当前 PaoPaoDNS 生成配置兼容，启动失败时容器会自动回滚。
 
 **中文更新日志：**
 

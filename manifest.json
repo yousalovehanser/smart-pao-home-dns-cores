@@ -40,7 +40,8 @@
         "更新依赖，升级到 Go 1.25",
         "forward：UDP 上游 1 秒无应答时会自动重发请求，避免单个 UDP 丢包导致解析报错",
         "forward：并发模式（concurrent > 2）下避免重复选择相同上游"
-      ]
+      ],
+      "note": "上游官方版；容器当前内置为 PaoPaoDNS 配套的 kkkgo/mosdns:240822.1。更新前请确认与当前 PaoPaoDNS 生成配置兼容，启动失败时容器会自动回滚。"
     },
     "smartdns": {
       "name": "SmartDNS",
