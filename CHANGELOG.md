@@ -1,6 +1,6 @@
 # Smart Pao Home DNS 核心中文更新日志
 
-> 仓库清单更新时间：`2026-12-22T10:10:52Z`  
+> 仓库清单更新时间：`2026-12-22T10:16:22Z`  
 > Release 标签：`cores-latest`  
 > 二进制仓库：https://github.com/yousalovehanser/smart-pao-home-dns-cores
 
@@ -28,9 +28,9 @@
 
 **中文更新日志：**
 
-- 更新依赖，升级到 Go 1.25
-- forward：UDP 上游 1 秒无应答时会自动重发请求，避免单个 UDP 丢包导致解析报错
-- forward：并发模式（concurrent > 2）下避免重复选择相同上游
+- 更新依赖, go1.25
+- forward: UDP 上游如果1s后无应答，会自动重发请求。避免 UDP 丢一个包就是一个报错的情况。
+- forward: 并发模式 (concurrent >2) 会避免选择相同上游。
 
 ## SmartDNS（Release48.5）
 
@@ -40,6 +40,5 @@
 
 **中文更新日志：**
 
-- 修复 HTTP/2、HTTP/3 协议相关问题
-- 修复若干崩溃问题
-- 修复 server-http3 使用 https:// URL 时未保留 HTTP/3 配置的问题
+- 修复HTTP2，HTTP3协议相关的BUG
+- 修改一些crash问题。

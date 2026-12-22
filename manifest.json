@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "release_tag": "cores-latest",
-  "generated_at": "2026-12-22T10:10:52Z",
+  "generated_at": "2026-12-22T10:16:22Z",
   "cores": {
     "agh": {
       "name": "AdGuard Home",
@@ -37,9 +37,9 @@
       "release_url": "https://github.com/IrineSistiana/mosdns/releases/tag/v5.3.4",
       "published_at": "2026-01-11T11:42:56Z",
       "changelog": [
-        "更新依赖，升级到 Go 1.25",
-        "forward：UDP 上游 1 秒无应答时会自动重发请求，避免单个 UDP 丢包导致解析报错",
-        "forward：并发模式（concurrent > 2）下避免重复选择相同上游"
+        "更新依赖, go1.25",
+        "forward: UDP 上游如果1s后无应答，会自动重发请求。避免 UDP 丢一个包就是一个报错的情况。",
+        "forward: 并发模式 (concurrent >2) 会避免选择相同上游。"
       ],
       "note": "上游官方版；容器当前内置为 PaoPaoDNS 配套的 kkkgo/mosdns:240822.1。更新前请确认与当前 PaoPaoDNS 生成配置兼容，启动失败时容器会自动回滚。"
     },
@@ -56,9 +56,8 @@
       "release_url": "https://github.com/pymumu/smartdns/releases/tag/Release48.5",
       "published_at": "2026-11-20T01:46:31Z",
       "changelog": [
-        "修复 HTTP/2、HTTP/3 协议相关问题",
-        "修复若干崩溃问题",
-        "修复 server-http3 使用 https:// URL 时未保留 HTTP/3 配置的问题"
+        "修复HTTP2，HTTP3协议相关的BUG",
+        "修改一些crash问题。"
       ]
     }
   }
