@@ -1,22 +1,22 @@
 # Smart Pao Home DNS 核心中文更新日志
 
-> 仓库清单更新时间：`2026-12-22T15:13:57Z`  
+> 仓库清单更新时间：`2026-12-22T15:38:18Z`  
 > Release 标签：`cores-latest`  
 > 二进制仓库：https://github.com/yousalovehanser/smart-pao-home-dns-cores
 
-## AdGuard Home（v1.0.2-spahdns.10）
+## AdGuard Home（v1.0.2-spahdns.11）
 
 - 来源：`yousalovehanser/smart-pao-home-dns-cores custom spahdns build`
-- 上游发布时间：`2026-12-22T15:13:57Z`
+- 上游发布时间：`2026-12-22T15:38:18Z`
 - 发布页面：https://github.com/yousalovehanser/smart-pao-home-dns-cores/blob/main/CHANGELOG.md
-- 说明：定制版，含 Smart Pao Home DNS 控制台（含 PaoPao-Pref 缓存预热与 Redis 缓存状态）；周更不会覆盖此资产
+- 说明：定制版，含 Smart Pao Home DNS 控制台（含 PaoPao-Pref 缓存预热）；周更不会覆盖此资产
 
 **中文更新日志：**
 
-- 新增「Redis 缓存状态」区域：显示 /data/redis_dns_v2.rdb 文件路径、大小、修改时间与 Redis 运行状态
-- 显示 Redis 版本、内存占用、最近保存时间，以及 db0 / db1 / 总键数量
-- 记录每次缓存预热任务前后的 Redis 键数量变化，便于判断本次预热带来的缓存增量
-- 修正 RDB 路径解析，正确读取 82MB 的 redis_dns_v2.rdb 缓存文件信息
+- 新增「立即保存缓存（BGSAVE）」按钮，可将当前内存中的 Redis 缓存立即写入 redis_dns_v2.rdb
+- 显示待保存变更数量和后台保存状态（空闲 / 正在后台保存 / 上次保存失败）
+- 触发 BGSAVE 后自动刷新 RDB 文件大小、修改时间和最近保存时间
+- 后台保存不影响正常 DNS 查询，适合在重启容器或维护前手动落盘
 
 ## MosDNS（v5.3.4）
 
