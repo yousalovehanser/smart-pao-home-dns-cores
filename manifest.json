@@ -1,26 +1,26 @@
 {
   "schema": 1,
   "release_tag": "cores-latest",
-  "generated_at": "2026-12-22T15:13:57Z",
+  "generated_at": "2026-12-22T15:38:18Z",
   "cores": {
     "agh": {
       "name": "AdGuard Home",
       "asset": "AdGuardHome",
-      "tag": "v1.0.2-spahdns.10",
-      "version": "AdGuard Home, version v1.0.2-spahdns.10",
-      "sha256": "495a6752efd8ed20d738ec87a77b4aa9507b50aa71aa52da3adfe31e51d3e401",
-      "size": 36237472,
+      "tag": "v1.0.2-spahdns.11",
+      "version": "AdGuard Home, version v1.0.2-spahdns.11",
+      "sha256": "7b5a6ca7d4d745982b7bf80cb860dcb7790c15d58b3e263d3bfae14937b149d0",
+      "size": 36241568,
       "url": "https://github.com/yousalovehanser/smart-pao-home-dns-cores/releases/download/cores-latest/AdGuardHome",
       "source": "yousalovehanser/smart-pao-home-dns-cores custom spahdns build",
       "custom": true,
-      "note": "定制版，含 Smart Pao Home DNS 控制台（含 PaoPao-Pref 缓存预热）；周更不会覆盖此资产",
+      "note": "定制版，含 Smart Pao Home DNS 控制台（含 PaoPao-Pref 缓存预热与 BGSAVE 立即保存）；周更不会覆盖此资产",
       "release_url": "https://github.com/yousalovehanser/smart-pao-home-dns-cores/blob/main/CHANGELOG.md",
-      "published_at": "2026-12-22T15:13:57Z",
+      "published_at": "2026-12-22T15:38:18Z",
       "changelog": [
-        "新增「Redis 缓存状态」区域：显示 /data/redis_dns_v2.rdb 文件路径、大小、修改时间与 Redis 运行状态",
-        "显示 Redis 版本、内存占用、最近保存时间，以及 db0 / db1 / 总键数量",
-        "记录每次缓存预热任务前后的 Redis 键数量变化，便于判断本次预热带来的缓存增量",
-        "修正 RDB 路径解析，正确读取 82MB 的 redis_dns_v2.rdb 缓存文件信息"
+        "新增「立即保存缓存（BGSAVE）」按钮，可将当前内存中的 Redis 缓存立即写入 redis_dns_v2.rdb",
+        "显示待保存变更数量和后台保存状态（空闲 / 正在后台保存 / 上次保存失败）",
+        "触发 BGSAVE 后自动刷新 RDB 文件大小、修改时间和最近保存时间",
+        "后台保存不影响正常 DNS 查询，适合在重启容器或维护前手动落盘"
       ]
     },
     "mosdns": {
